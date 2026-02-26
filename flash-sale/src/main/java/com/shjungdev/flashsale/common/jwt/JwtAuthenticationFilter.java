@@ -37,8 +37,6 @@ public class JwtAuthenticationFilter extends OncePerRequestFilter {
 
             String token = authHeader.substring(7);
 
-            System.out.println(token);
-
             try {
                 AuthUserDetails userDetails = jwtService.validateToken(token);
 

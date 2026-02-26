@@ -43,26 +43,6 @@ public class User {
     private Instant updatedAt;
 
 
-    /**
-     * One-to-many relationship with Reservations
-     * mappedBy matches the 'user' filed in Reservation entity
-     */
-
-    /**
-    @OneToMany(mappedBy = "user" , cascade = CascadeType.ALL , orphanRemoval = true)
-    private List<Reservation> reservations;
-    */
-
-    /**
-     * One-to-many relationships with Bookings
-     * mappedBy matches the 'user' field in Booking entity
-     */
-
-    /**
-    @OneToMany(mappedBy = "user" , cascade = CascadeType.ALL , orphanRemoval = true)
-    private List<Booking> bookings;
-    **/
-
     @PrePersist
     protected void onCreate(){
         this.createdAt = Instant.now();

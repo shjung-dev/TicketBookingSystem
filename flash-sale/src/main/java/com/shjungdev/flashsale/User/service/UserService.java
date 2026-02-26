@@ -7,7 +7,9 @@ import com.shjungdev.flashsale.User.dto.SignupRequest;
 import com.shjungdev.flashsale.User.model.Role;
 import com.shjungdev.flashsale.User.model.User;
 import com.shjungdev.flashsale.User.repository.UserRepository;
+import com.shjungdev.flashsale.common.exception.EmailAlreadyExistsException;
 import com.shjungdev.flashsale.common.jwt.JwtService;
+import org.springframework.security.authentication.BadCredentialsException;
 import org.springframework.security.crypto.password.PasswordEncoder;
 import org.springframework.stereotype.Service;
 
@@ -38,7 +40,7 @@ public class UserService {
 
     private AuthResponse createUserWithRole(SignupRequest request , Role role){
         if(userRepository.findByEmailAddress(request.getEmail()).isPresent()){
-            throw new RuntimeException("Email already exists");
+            throw new EmailAlreadyExistsException("User with Email:" + request.getEmail() + " already exists");
         }
 
         User user = new User();
@@ -54,10 +56,10 @@ public class UserService {
 
     public AuthResponse login(LoginRequest request){
         User user = userRepository.findByEmailAddress(request.getEmail())
-                .orElseThrow(() -> new RuntimeException("Invalid Email"));
+                .orElseThrow(() -> new BadCredentialsException("Invalid Credentials"));
 
         if(!passwordEncoder.matches(request.getPassword(), user.getPassword())){
-            throw new RuntimeException("Invalid Password");
+            throw new BadCredentialsException("Invalid Credentials");
         }
 
         return buildAuthResponse(user);
