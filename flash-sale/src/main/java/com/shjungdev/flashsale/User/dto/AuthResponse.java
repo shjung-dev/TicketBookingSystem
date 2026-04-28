@@ -13,10 +13,9 @@ public class AuthResponse {
     private String tokenType;
     private UserInfo user;
 
-
     @Data
     @AllArgsConstructor
-    public static class UserInfo{
+    public static class UserInfo {
         private UUID id;
         private String name;
         private String email;

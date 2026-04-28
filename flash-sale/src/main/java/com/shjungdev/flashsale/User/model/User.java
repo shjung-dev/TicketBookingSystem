@@ -1,6 +1,5 @@
 package com.shjungdev.flashsale.User.model;
 
-
 import jakarta.persistence.*;
 import lombok.AllArgsConstructor;
 import lombok.Data;
@@ -17,13 +16,13 @@ import java.util.UUID;
 public class User {
     @Id
     @GeneratedValue(strategy = GenerationType.UUID)
-    @Column(name="user_id" , updatable = false , nullable = false)
+    @Column(name = "user_id", updatable = false, nullable = false)
     private UUID userId;
 
-    @Column(name = "name" , nullable = false)
+    @Column(name = "name", nullable = false)
     private String name;
 
-    @Column(name = "email_address" , nullable = false , unique = true)
+    @Column(name = "email_address", nullable = false, unique = true)
     private String emailAddress;
 
     @Column(name = "password", nullable = false)
@@ -42,20 +41,18 @@ public class User {
     @Column(name = "updated_at")
     private Instant updatedAt;
 
-
     @PrePersist
-    protected void onCreate(){
+    protected void onCreate() {
         this.createdAt = Instant.now();
         this.updatedAt = Instant.now();
     }
 
-
     @PreUpdate
-    protected void onUpdate(){
+    protected void onUpdate() {
         this.updatedAt = Instant.now();
     }
 
-    public void softDelete(){
+    public void softDelete() {
         this.deletedAt = Instant.now();
     }
 }

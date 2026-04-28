@@ -1,6 +1,5 @@
 package com.shjungdev.flashsale.order.dto;
 
-
 import com.shjungdev.flashsale.order.model.OrderStatus;
 import lombok.Builder;
 import lombok.Data;
@@ -17,6 +16,10 @@ public class OrderResponse {
     private UUID productId;
 
     private String productName;
+
+    private UUID userId;
+
+    private String userName;
 
     private Integer quantity;
 

@@ -1,6 +1,5 @@
 package com.shjungdev.flashsale.User.controller;
 
-
 import com.shjungdev.flashsale.User.dto.AuthResponse;
 import com.shjungdev.flashsale.User.dto.SignupRequest;
 import com.shjungdev.flashsale.User.service.UserService;
@@ -22,7 +21,7 @@ public class AdminController {
     }
 
     @PostMapping("/create")
-    public AuthResponse createAdmin(@RequestBody SignupRequest request){
+    public AuthResponse createAdmin(@RequestBody SignupRequest request) {
         return userService.createAdmin(request);
     }
 }

@@ -1,6 +1,5 @@
 package com.shjungdev.flashsale.User.controller;
 
-
 import com.shjungdev.flashsale.User.dto.AuthResponse;
 import com.shjungdev.flashsale.User.dto.LoginRequest;
 import com.shjungdev.flashsale.User.dto.SignupRequest;
@@ -16,17 +15,17 @@ public class UserController {
 
     private final UserService userService;
 
-    public UserController(UserService userService){
+    public UserController(UserService userService) {
         this.userService = userService;
     }
 
     @PostMapping("/signup")
-    public AuthResponse signup(@RequestBody SignupRequest request){
+    public AuthResponse signup(@RequestBody SignupRequest request) {
         return userService.signup(request);
     }
 
     @PostMapping("/login")
-    public AuthResponse login(@RequestBody LoginRequest request){
+    public AuthResponse login(@RequestBody LoginRequest request) {
         return userService.login(request);
     }
 

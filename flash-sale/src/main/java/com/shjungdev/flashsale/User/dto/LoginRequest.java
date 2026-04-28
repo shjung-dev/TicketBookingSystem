@@ -1,6 +1,5 @@
 package com.shjungdev.flashsale.User.dto;
 
-
 import lombok.Data;
 
 @Data

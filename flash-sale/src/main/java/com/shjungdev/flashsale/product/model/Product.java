@@ -1,6 +1,5 @@
 package com.shjungdev.flashsale.product.model;
 
-
 import jakarta.persistence.*;
 import lombok.*;
 
@@ -19,16 +18,16 @@ public class Product {
 
     @Id
     @GeneratedValue(strategy = GenerationType.UUID)
-    @Column(name = "product_id" , updatable = false , nullable = false)
+    @Column(name = "product_id", updatable = false, nullable = false)
     private UUID id;
 
-    @Column(name = "product_name" , nullable = false , length = 150)
+    @Column(name = "product_name", nullable = false, length = 150)
     private String name;
 
-    @Column(name = "product_price" , nullable = false , precision = 12 , scale = 2)
+    @Column(name = "product_price", nullable = false, precision = 12, scale = 2)
     private BigDecimal price;
 
-    @Column(name = "available_stock" , nullable = false)
+    @Column(name = "available_stock", nullable = false)
     private Integer availableStock = 0;
 
     /**
@@ -36,10 +35,10 @@ public class Product {
      * Prevents overselling under high concurrency
      */
     @Version
-    @Column(name = "version" , nullable = false)
+    @Column(name = "version", nullable = false)
     private Long version;
 
-    @Column(name = "created_at" , nullable = false , updatable = false)
+    @Column(name = "created_at", nullable = false, updatable = false)
     private Instant createdAt;
 
     @Column(name = "updated_at")
@@ -52,18 +51,17 @@ public class Product {
     private String sku;
 
     @PrePersist
-    protected void onCreate(){
+    protected void onCreate() {
         this.createdAt = Instant.now();
         this.updatedAt = Instant.now();
     }
 
     @PreUpdate
-    protected void onUpdate(){
+    protected void onUpdate() {
         this.updatedAt = Instant.now();
     }
 
-
-    public void softDelete(){
+    public void softDelete() {
         this.deletedAt = Instant.now();
     }
 

@@ -1,39 +1,39 @@
 package com.shjungdev.flashsale.product.service;
 
-
 import com.shjungdev.flashsale.common.exception.DuplicateSkuException;
 import com.shjungdev.flashsale.common.exception.ProductNotFoundException;
+import com.shjungdev.flashsale.order.service.RedisService;
 import com.shjungdev.flashsale.product.dto.ProductRequest;
 import com.shjungdev.flashsale.product.dto.ProductResponse;
 import com.shjungdev.flashsale.product.dto.UpdateProductRequest;
 import com.shjungdev.flashsale.product.model.Product;
 import com.shjungdev.flashsale.product.repository.ProductRepository;
-import org.hibernate.sql.Update;
+
+import lombok.RequiredArgsConstructor;
+import lombok.extern.slf4j.Slf4j;
+
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 
 import java.util.List;
-import java.util.Optional;
 import java.util.UUID;
 
+@Slf4j
+@RequiredArgsConstructor
 @Service
 public class ProductService {
 
     private final ProductRepository productRepository;
-
-
-    public ProductService(
-            ProductRepository productRepository
-    ){
-        this.productRepository = productRepository;
-    }
+    private final RedisService redisService;
 
     @Transactional
-    public ProductResponse createProduct(ProductRequest request){
+    public ProductResponse createProduct(ProductRequest request) {
 
-        String normalizedSku = request.getSku().replaceAll("\\s+","").toUpperCase();
+        log.info("Creating product with request: {}", request);
 
-        productRepository.findBySku(normalizedSku)
+        String normalizedSku = request.getSku().replaceAll("\\s+", "").toUpperCase();
+
+        productRepository.findBySkuAndDeletedAtIsNull(normalizedSku)
                 .ifPresent(p -> {
                     throw new DuplicateSkuException(normalizedSku + " already exists");
                 });
@@ -46,10 +46,15 @@ public class ProductService {
 
         productRepository.save(product);
 
+        String redisKey = "stock:product:" + product.getId();
+        int initialStock = product.getAvailableStock();
+
+        redisService.set(redisKey, String.valueOf(initialStock));
+
         return toResponse(product);
     }
 
-    public List<ProductResponse> getAllActiveProducts(){
+    public List<ProductResponse> getAllActiveProducts() {
         List<Product> productList = productRepository.findAllByDeletedAtIsNull();
 
         return productList.stream()
@@ -57,7 +62,7 @@ public class ProductService {
                 .toList();
     }
 
-    private ProductResponse toResponse(Product product){
+    private ProductResponse toResponse(Product product) {
         return ProductResponse.builder()
                 .id(product.getId())
                 .name(product.getName())
@@ -69,43 +74,47 @@ public class ProductService {
                 .build();
     }
 
-    public ProductResponse getProductById(UUID id){
+    public ProductResponse getProductById(UUID id) {
         Product product = productRepository.findById(id)
                 .orElseThrow(() -> new ProductNotFoundException(
-                        "Product id:[" + id + "] doesn't exist"
-                ));
+                        "Product id:[" + id + "] doesn't exist"));
 
         return toResponse(product);
     }
 
     @Transactional
-    public ProductResponse updateProduct(UUID id , UpdateProductRequest request){
+    public ProductResponse updateProduct(UUID id, UpdateProductRequest request) {
+        log.info("Updating product id:[{}], request: {}", id, request);
+
         Product product = productRepository.findById(id)
                 .orElseThrow(() -> new ProductNotFoundException(
-                        "Product id:[" + id + "] doesn't exist"
-                ));
+                        "Product id:[" + id + "] doesn't exist"));
 
-        if(request.getName() != null){
+
+        String redisKey = "stock:product:" + id;
+        
+        if (request.getName() != null) {
             product.setName(request.getName());
         }
 
-        if(request.getPrice() != null){
+        if (request.getPrice() != null) {
             product.setPrice(request.getPrice());
         }
 
-        if(request.getStock() != null){
+        if (request.getStock() != null) {
             product.setAvailableStock(request.getStock());
+            redisService.set(redisKey, String.valueOf(request.getStock()));
         }
 
         return toResponse(product);
     }
 
     @Transactional
-    public void softDeleteProduct(UUID id){
+    public void softDeleteProduct(UUID id) {
+        log.info("Soft deleting product id:[{}]", id);
         Product product = productRepository.findById(id)
                 .orElseThrow(() -> new ProductNotFoundException(
-                        "Product id:[" + id + "] doesn't exist"
-                ));
+                        "Product id:[" + id + "] doesn't exist"));
 
         product.softDelete();
     }

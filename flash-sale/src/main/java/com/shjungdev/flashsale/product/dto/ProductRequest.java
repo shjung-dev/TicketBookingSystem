@@ -1,6 +1,5 @@
 package com.shjungdev.flashsale.product.dto;
 
-
 import lombok.Data;
 
 import java.math.BigDecimal;

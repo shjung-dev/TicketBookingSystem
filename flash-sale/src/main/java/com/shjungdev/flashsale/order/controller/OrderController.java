@@ -1,6 +1,5 @@
 package com.shjungdev.flashsale.order.controller;
 
-
 import com.shjungdev.flashsale.common.jwt.AuthUserDetails;
 import com.shjungdev.flashsale.order.dto.OrderRequest;
 import com.shjungdev.flashsale.order.dto.OrderResponse;
@@ -18,18 +17,16 @@ public class OrderController {
 
     private final OrderService orderService;
 
-    public OrderController(OrderService orderService){
+    public OrderController(OrderService orderService) {
         this.orderService = orderService;
     }
 
-
-    @PreAuthorize("hasRole('USER')") //Allow only users to place an order
+    @PreAuthorize("hasRole('USER')") // Allow only users to place an order
     @PostMapping
     public OrderResponse createOrder(
             @RequestBody OrderRequest orderRequest,
-            @AuthenticationPrincipal AuthUserDetails userDetails
-            ){
-        return orderService.createOrder(orderRequest , userDetails);
+            @AuthenticationPrincipal AuthUserDetails userDetails) {
+        return orderService.createOrder(orderRequest, userDetails);
     }
 
 }

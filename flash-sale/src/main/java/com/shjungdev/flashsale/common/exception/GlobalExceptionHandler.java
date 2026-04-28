@@ -12,12 +12,11 @@ import java.util.Map;
 @RestControllerAdvice
 public class GlobalExceptionHandler {
 
-    //Reusable method to build error response
+    // Reusable method to build error response
     private ResponseEntity<Map<String, Object>> buildErrorResponse(
             HttpStatus status,
             String error,
-            String message
-    ) {
+            String message) {
         Map<String, Object> errorResponse = new HashMap<>();
         errorResponse.put("timestamp", Instant.now());
         errorResponse.put("status", status.value());
@@ -32,8 +31,7 @@ public class GlobalExceptionHandler {
         return buildErrorResponse(
                 HttpStatus.NOT_FOUND,
                 "Product Not Found",
-                ex.getMessage()
-        );
+                ex.getMessage());
     }
 
     @ExceptionHandler(DuplicateSkuException.class)
@@ -41,8 +39,7 @@ public class GlobalExceptionHandler {
         return buildErrorResponse(
                 HttpStatus.CONFLICT,
                 "Duplicate SKU",
-                ex.getMessage()
-        );
+                ex.getMessage());
     }
 
     @ExceptionHandler(EmailAlreadyExistsException.class)
@@ -50,8 +47,7 @@ public class GlobalExceptionHandler {
         return buildErrorResponse(
                 HttpStatus.CONFLICT,
                 "Email Already Exists",
-                ex.getMessage()
-        );
+                ex.getMessage());
     }
 
     @ExceptionHandler(org.springframework.security.authentication.BadCredentialsException.class)
@@ -61,16 +57,22 @@ public class GlobalExceptionHandler {
         return buildErrorResponse(
                 HttpStatus.UNAUTHORIZED,
                 "Invalid Credentials",
-                ex.getMessage()
-        );
+                ex.getMessage());
     }
 
     @ExceptionHandler(InSufficientStockException.class)
-    public ResponseEntity<?> handleInSufficientStock(InSufficientStockException ex){
+    public ResponseEntity<?> handleInSufficientStock(InSufficientStockException ex) {
         return buildErrorResponse(
                 HttpStatus.CONFLICT,
                 "Insufficient stock",
-                ex.getMessage()
-        );
+                ex.getMessage());
+    }
+
+    @ExceptionHandler(ProductUpdateConflictException.class)
+    public ResponseEntity<?> handleProductUpdateConflict(ProductUpdateConflictException ex) {
+        return buildErrorResponse(
+                HttpStatus.CONFLICT,
+                "Product Update Conflict",
+                ex.getMessage());
     }
 }

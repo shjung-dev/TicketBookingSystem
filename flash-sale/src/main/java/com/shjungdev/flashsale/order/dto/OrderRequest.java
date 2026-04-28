@@ -1,6 +1,5 @@
 package com.shjungdev.flashsale.order.dto;
 
-
 import lombok.Data;
 
 import java.util.UUID;

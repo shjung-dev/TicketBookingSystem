@@ -1,7 +1,7 @@
 package com.shjungdev.flashsale.common.jwt;
 
-
 import com.shjungdev.flashsale.User.model.Role;
+
 import org.springframework.security.core.GrantedAuthority;
 import org.springframework.security.core.authority.SimpleGrantedAuthority;
 import org.springframework.security.core.userdetails.UserDetails;
@@ -15,29 +15,52 @@ public class AuthUserDetails implements UserDetails {
     private final UUID userId;
     private final Role role;
 
-    public AuthUserDetails(UUID userId , Role role){
+    public AuthUserDetails(UUID userId, Role role) {
         this.userId = userId;
         this.role = role;
     }
 
-    public UUID getUserId(){
+    public UUID getUserId() {
         return userId;
     }
 
-    public Role getRole(){
+    public Role getRole() {
         return role;
     }
 
     @Override
-    public Collection<? extends GrantedAuthority> getAuthorities(){
+    public Collection<? extends GrantedAuthority> getAuthorities() {
         return List.of(
-                new SimpleGrantedAuthority("ROLE_" + role.name())
-        );
+                new SimpleGrantedAuthority("ROLE_" + role.name()));
     }
 
-    @Override public String getPassword() {return null;}
+    @Override
+    public String getPassword() {
+        return null;
+    }
 
-    @Override public String getUsername(){
+    @Override
+    public String getUsername() {
         return userId.toString();
+    }
+
+    @Override
+    public boolean isAccountNonExpired() {
+        return true;
+    }
+
+    @Override
+    public boolean isAccountNonLocked() {
+        return true;
+    }
+
+    @Override
+    public boolean isCredentialsNonExpired() {
+        return true;
+    }
+
+    @Override
+    public boolean isEnabled() {
+        return true;
     }
 }
